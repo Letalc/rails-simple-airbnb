@@ -1,0 +1,35 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="mb-0"><%= @flat.name %></h1>
+  <div class="d-flex gap-2">
+    <%= link_to flats_path, class: "btn btn-outline-secondary" do %>
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    <% end %>
+    <%= link_to edit_flat_path(@flat), class: "btn btn-warning" do %>
+      <i class="fa-solid fa-pen-to-square"></i> Editar
+    <% end %>
+    <%= button_to @flat, method: :delete, form: { data: { turbo_confirm: "¿Eliminar este flat?" } }, class: "btn btn-danger" do %>
+      <i class="fa-solid fa-trash"></i> Borrar
+    <% end %>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <% if @flat.respond_to?(:picture_url) && @flat.picture_url.present? %>
+        <img src="<%= @flat.picture_url %>" class="card-img-top" alt="<%= @flat.name %>">
+      <% end %>
+      <div class="card-body">
+        <p class="text-muted mb-2"><i class="fa-solid fa-location-dot"></i> <%= @flat.address %></p>
+        <p><%= simple_format(@flat.description) %></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card shadow-sm p-3">
+      <h5 class="mb-3">Detalles</h5>
+      <p class="mb-1"><i class="fa-solid fa-dollar-sign"></i> <strong><%= @flat.price_per_night %></strong> por noche</p>
+      <p class="mb-0"><i class="fa-solid fa-user-group"></i> <%= @flat.number_of_guests %> huéspedes</p>
+    </div>
+  </div>
+</div>
